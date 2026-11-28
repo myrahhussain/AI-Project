@@ -49,7 +49,10 @@ slides ourselves (checked by `tests/test_splits.py`).
 - Metastasis size (ITC / micro / macro) measured from patches matches CAMELYON17's slide labels
   on 44 of 50 slides. On hospital 2 the baseline would under-stage 5 of 10 slides; normalisation
   about 1.
-- Pending: σ and reference ablations, leave-one-hospital-out.
+- Ablations (hospital 1, 3 seeds): HED strength σ (0.05 / 0.1 / 0.4) and the normalisation
+  reference (one lab instead of pooled) change accuracy by at most 2 points, and AUC stays at
+  0.946–0.958. Both does best with light HED (σ = 0.05: 0.885, level with normalisation alone).
+- Leave-one-hospital-out: seed 0 of 3 done (`results/summary/loho.csv`); seeds 1–2 to come.
 
 Every result file is in `results/` (see `results/README.md`).
 
@@ -102,9 +105,10 @@ Settings are frozen (σ = 0.2, pooled reference, 5 epochs, 40,000 patches, thres
 Hospital 2 can only be loaded with `--unseal_test`. Histology weights are downloaded by the
 notebook (URLs in `src/models.py`) and read without executing anything stored in the file.
 
-## Status (28 Nov 2026)
+## Status (29 Nov 2026)
 - Done on real data: main study rerun from scratch (matches the interim exactly), histology
   backbones, scoring of every hospital-1 patch, the one-time hospital-2 test, metastasis size.
-- Running: σ and reference ablations, leave-one-hospital-out.
+- Done: σ and reference ablations (27 runs).
+- Running: leave-one-hospital-out (seed 0 of 3 done).
 - Dropped: the compact CNN trained from scratch (replaced by the two published backbones) and
   the equivariant model (stretch goal), for time.
