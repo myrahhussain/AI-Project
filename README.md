@@ -52,7 +52,11 @@ slides ourselves (checked by `tests/test_splits.py`).
 - Ablations (hospital 1, 3 seeds): HED strength σ (0.05 / 0.1 / 0.4) and the normalisation
   reference (one lab instead of pooled) change accuracy by at most 2 points, and AUC stays at
   0.946–0.958. Both does best with light HED (σ = 0.05: 0.885, level with normalisation alone).
-- Leave-one-hospital-out: seed 0 of 3 done (`results/summary/loho.csv`); seeds 1–2 to come.
+- Leave-one-hospital-out (train on four hospitals, test on 8,000 patches of the fifth, 3 seeds):
+  normalisation and Both give the largest gains where the baseline drops most (hospital 2:
+  0.822 → 0.920–0.928; hospital 4: 0.859 → 0.925–0.945) but lower accuracy with hospital 1 held
+  out (0.843 → 0.822 and 0.789). HED never falls below the baseline. Mean over the five folds:
+  baseline 0.866, HED 0.889, normalisation 0.896, Both 0.897 (`results/summary/loho.csv`).
 
 Every result file is in `results/` (see `results/README.md`).
 
@@ -105,10 +109,10 @@ Settings are frozen (σ = 0.2, pooled reference, 5 epochs, 40,000 patches, thres
 Hospital 2 can only be loaded with `--unseal_test`. Histology weights are downloaded by the
 notebook (URLs in `src/models.py`) and read without executing anything stored in the file.
 
-## Status (29 Nov 2026)
+## Status (30 Nov 2026)
 - Done on real data: main study rerun from scratch (matches the interim exactly), histology
   backbones, scoring of every hospital-1 patch, the one-time hospital-2 test, metastasis size.
-- Done: σ and reference ablations (27 runs).
-- Running: leave-one-hospital-out (seed 0 of 3 done).
+- Done: σ and reference ablations (27 runs) and leave-one-hospital-out (60 runs).
+- All planned experiments are complete (131 training runs in `results/runs`).
 - Dropped: the compact CNN trained from scratch (replaced by the two published backbones) and
   the equivariant model (stretch goal), for time.

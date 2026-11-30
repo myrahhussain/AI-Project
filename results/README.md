@@ -1,4 +1,4 @@
-# Results (Widad's final runs, 28 Nov 2026)
+# Results (Widad's final runs, 28–30 Nov 2026)
 
 Produced with `notebooks/final_experiments_solo.ipynb` on Colab (T4). Model checkpoints
 (2.4 GB) are not in the repo; they stay on Google Drive.
@@ -15,4 +15,4 @@ Tags: `main` (ImageNet ResNet-18, 5 seeds), `bb_r18histo` (Ciga et al. 2022), `b
 (Kang et al. 2023); ablations `abl_sigma0.05`, `abl_sigma0.1`, `abl_sigma0.4` (hed, both) and
 `abl_ref_h0`, `abl_ref_h3`, `abl_ref_h4` (vahadane), 3 seeds each; leave-one-hospital-out
 `loho_h0` … `loho_h4` (train on the other four hospitals, test on 8,000 patches of the held-out
-one; seed 0 so far). `summary/loho.csv` = the leave-one-hospital-out table.
+one; 3 seeds). `summary/loho.csv` = the leave-one-hospital-out table.
