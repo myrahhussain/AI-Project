@@ -58,6 +58,27 @@ slides ourselves (checked by `tests/test_splits.py`).
   out (0.843 → 0.822 and 0.789). HED never falls below the baseline. Mean over the five folds:
   baseline 0.866, HED 0.889, normalisation 0.896, Both 0.897 (`results/summary/loho.csv`).
 
+## ConvNeXt-Tiny (added 5 Dec 2026, mean ± std over 3 seeds)
+A 2022 architecture (ConvNeXt-Tiny, torchvision ImageNet weights, 27.8 M parameters) with the same
+recipe as the ResNet-18 (σ = 0.2, pooled reference, 5 epochs, 40,000 patches). Tag `bb_convnext`.
+
+| Method | Hosp. 1 sample accuracy | Hosp. 1 (all patches) accuracy | Hosp. 2 accuracy | Hosp. 2 sensitivity | Hosp. 2 AUC | Hosp. 2 drop won back |
+|---|---|---|---|---|---|---|
+| baseline | 0.869 ± 0.005 | 0.896 ± 0.006 | 0.860 ± 0.022 | 0.729 | 0.959 | – |
+| hed | 0.868 ± 0.007 | 0.892 ± 0.004 | 0.908 ± 0.018 | 0.828 | 0.972 | about 50% |
+| vahadane | 0.900 ± 0.010 | 0.927 ± 0.008 | 0.953 ± 0.001 | 0.918 | 0.989 | 91% |
+| both | 0.905 ± 0.008 | 0.930 ± 0.005 | 0.961 ± 0.002 | 0.938 | 0.992 | 94% |
+
+- Without any colour fix ConvNeXt is more robust than the ResNet-18 on the sealed hospital 2
+  (0.860 against 0.735, sensitivity 0.729 against 0.471). With normalisation the models end up
+  close (ConvNeXt 0.953 / 0.961; ResNet-18 0.939 / 0.953; ResNet-50 histology 0.963 / 0.965), so the
+  colour fix matters more than the architecture, and the order both >= vahadane > hed > baseline
+  is the same as for the ResNet-18.
+- ConvNeXt was run and scored on hospital 2 after the other models, as an additional comparison.
+  The ResNet-18 stays the main model and no setting was chosen or changed using these numbers.
+  Only 3 seeds and one test hospital; the ConvNeXt baseline varies between seeds (± 0.022).
+- The 12 runs were repeated on a second Colab machine and gave identical result files.
+
 Every result file is in `results/` (see `results/README.md`).
 
 ## Interim results (unseen hospital 1, 8,000-patch sample, mean ± std over 5 seeds)
@@ -100,7 +121,7 @@ Settings are frozen (σ = 0.2, pooled reference, 5 epochs, 40,000 patches, thres
 | Part | What | Script |
 |---|---|---|
 | Ablations | HED σ = 0.05 / 0.1 / 0.4; normalisation reference from one lab (h0, h3, h4) | `run_experiments.py --sigma`, `--ref` |
-| Backbones | `resnet18_histo` (Ciga et al. 2022), `resnet50_histo` (Kang et al. 2023), optional `convnext_tiny` | `run_experiments.py --backbone --weights_path` |
+| Backbones | `resnet18_histo` (Ciga et al. 2022), `resnet50_histo` (Kang et al. 2023), `convnext_tiny` (added 5 Dec 2026) | `run_experiments.py --backbone --weights_path` |
 | Final test | every patch of hospital 1, then the one-time test on hospital 2 | `predict_hospital.py` |
 | Leave-one-hospital-out | train on four hospitals, test on the fifth, for all five | `run_experiments.py --split loho --test_hospital H --unseal_test` |
 | Metastasis size | ITC / micro / macro per slide from tumour calls, vs CAMELYON17 slide labels | `metastasis_size.py` |
@@ -114,5 +135,6 @@ notebook (URLs in `src/models.py`) and read without executing anything stored in
   backbones, scoring of every hospital-1 patch, the one-time hospital-2 test, metastasis size.
 - Done: σ and reference ablations (27 runs) and leave-one-hospital-out (60 runs).
 - All planned experiments are complete (131 training runs in `results/runs`).
+- Added 5 Dec 2026: ConvNeXt-Tiny, 4 methods x 3 seeds (12 runs), scored on every hospital-1 patch and on hospital 2.
 - Dropped: the compact CNN trained from scratch (replaced by the two published backbones) and
   the equivariant model (stretch goal), for time.
