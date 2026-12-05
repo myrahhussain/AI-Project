@@ -44,8 +44,10 @@ slides ourselves (checked by `tests/test_splits.py`).
 - On the sealed hospital 2 the baseline misses about half the tumours; normalisation wins back
   91–96% of the accuracy drop and raises AUC, so the hypothesis (a fix closes at least half the
   gap) holds there. On hospital 1 the gain comes mostly from the threshold (AUC flat).
-- Pathology-pretrained backbones (`resnet18_histo`, `resnet50_histo`) did not generalise better
-  than the ImageNet ResNet-18; with normalisation all three reach 0.939–0.965 on hospital 2.
+- Pathology-pretrained backbones (`resnet18_histo`, `resnet50_histo`) start higher than the ImageNet
+  ResNet-18 on hospital 2 without normalisation (baseline 0.803 and 0.761 against 0.735; 3 seeds
+  against 5), but with normalisation all three reach 0.939–0.965, so the colour fix matters more
+  than the pretraining.
 - Metastasis size (ITC / micro / macro) measured from patches matches CAMELYON17's slide labels
   on 44 of 50 slides. On hospital 2 the baseline would under-stage 5 of 10 slides; normalisation
   about 1.
